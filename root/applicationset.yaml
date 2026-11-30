@@ -169,6 +169,9 @@ spec:
     {{- $git := .helm.valuesObject.backend.git }}
     {{- $_ := set $git "url" $.values.catalogRepoURL }}
     {{- $_ := set $git "branch" $.values.catalogRevision }}
+    {{- /* Temporary test of ai-grid-provider-console pull request 201: its chart, with inject on. */}}
+    {{- $_ := set . "targetRevision" "d32092019414735ff5bdfdcdd53b8d3b9af5f8b7" }}
+    {{- $_ := set .helm.valuesObject.backend "trustedCABundle" (dict "inject" true) }}
     {{- end }}{{ end }}
     {{- end }}
     {{- if eq .metadata.name "limitador-redis" }}
