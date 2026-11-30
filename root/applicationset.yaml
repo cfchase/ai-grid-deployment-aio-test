@@ -169,11 +169,6 @@ spec:
     {{- $git := .helm.valuesObject.backend.git }}
     {{- $_ := set $git "url" $.values.catalogRepoURL }}
     {{- $_ := set $git "branch" $.values.catalogRevision }}
-    {{- /* Temporary test of ai-grid-provider-console pull request 201: inject, with a private-CA Git server in the hub. */}}
-    {{- $_ := set $git "url" "https://pr201-ca-git.pr201-ca-test.svc:8443/catalog.git" }}
-    {{- $_ := set $git "tokenSecretName" "pr201-test-git" }}
-    {{- $_ := set . "targetRevision" "4cc2e93f21cc96486b45a8e97344d0de3c394b10" }}
-    {{- $_ := set .helm.valuesObject.backend "trustedCABundle" (dict "inject" true) }}
     {{- end }}{{ end }}
     {{- end }}
     {{- if eq .metadata.name "limitador-redis" }}
