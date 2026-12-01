@@ -169,6 +169,7 @@ spec:
     {{- $git := .helm.valuesObject.backend.git }}
     {{- $_ := set $git "url" $.values.catalogRepoURL }}
     {{- $_ := set $git "branch" $.values.catalogRevision }}
+    {{- $_ := set .helm.valuesObject.backend "trustedCABundle" (dict "configMapName" "ca-bundle-test") }}
     {{- end }}{{ end }}
     {{- end }}
     {{- if eq .metadata.name "limitador-redis" }}
